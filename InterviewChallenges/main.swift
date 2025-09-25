@@ -139,13 +139,55 @@ assert(lettersAreUnique(in: "Hello, world") == false)
 
 
 // Are the letter occurrences unique?
-func uniqueOccurrences(in input: String) -> Bool {
+func uniqueOccurrences(in string: String) -> Bool {
+    var occurrences = [Character: Int]()
+    for letter in string {
+        occurrences[letter, default: 0] += 1
+    }
     
+    return occurrences.values.count == Set(occurrences.values).count
 }
-
-
 
 assert(uniqueOccurrences(in: "ABBCCCDDDD"))
 assert(uniqueOccurrences(in: "AABACCCABD"))
 assert(uniqueOccurrences(in: "HELLO") == false)
 assert(uniqueOccurrences(in: "HeLlO") == false)
+
+// Needles in a haystack
+func count(needles: String, in haystack: String) -> Int {
+    haystack.count(where: Set(needles).contains)
+}
+
+assert(count(needles: "Aa", in: "ABACA") == 3)
+assert(count(needles: "abc", in: "abcabc") == 6)
+assert(count(needles: "a", in: "AAA") == 0)
+
+
+// Is a string a palindrome?
+func isPalindrome(string: String) -> Bool {
+    let lowercased = string.lowercased()
+    return lowercased == String(lowercased.reversed())
+}
+
+assert(isPalindrome(string: "rotator"))
+assert(isPalindrome(string: "Rats live on no evil star"))
+assert(isPalindrome(string: "Never odd or even") == false)
+assert(isPalindrome(string: "Hello, world") == false)
+
+// Removing duplicate letters
+func removeDuplicateCharacters(in string: String) -> String {
+    var used = [Character]()
+    
+    for letter in string {
+        if used.contains(letter) == false {
+            used.append(letter)
+        }
+    }
+    
+    return String(used)
+}
+
+assert(removeDuplicateCharacters(in: "wombat") == "wombat")
+assert(removeDuplicateCharacters(in: "hello") == "helo")
+assert(removeDuplicateCharacters(in: "Mississippi") == "Misp")
+
